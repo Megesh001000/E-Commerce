@@ -1,6 +1,7 @@
 import { useSearchParams } from 'react-router-dom';
 import { useEffect,useState } from 'react';
 import './Shop.css'
+import '../context/WishlistContext.css'
 import { useWishlist } from '../context/WishlistContext';
 const API_URL = 'http://127.0.0.1:8000/api/products/';
 const categoryGroups = {
@@ -22,7 +23,7 @@ function Shop() {
     const [loading,setLoading]=useState(true);
     const [error,setError]=useState('');
 
-    const [toggleWishlist,isWishlisted]=useWishlist();
+    const {toggleWishlist,isWishlisted}=useWishlist();
 
 
 
