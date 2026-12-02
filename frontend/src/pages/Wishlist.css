@@ -105,6 +105,27 @@
     transform: scale(1.05);
 }
 
+.product-image-placeholder{
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #777481;
+    font-size: 14px;
+    text-decoration: none;
+    
+
+}
+
+.wishlist-image-link,
+.wishlist-image-link:link,
+.wishlist-image-link:visited,
+.wishlist-image-link:hover,
+.wishlist-image-link:active {
+    text-decoration: none !important;
+    color: inherit !important;
+}
 .wishlist-card-details{
     display: flex;
     flex-direction: column;

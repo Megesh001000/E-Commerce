@@ -6,11 +6,15 @@ import App from './App.jsx'
 import 'bootstrap/dist/css/bootstrap.min.css'
 
 import { WishlistProvider } from './context/WishlistContext'
+import { CartProvider } from  './context/CartContext'
 createRoot(document.getElementById('root')).render(
   <StrictMode>
     <BrowserRouter>
        <WishlistProvider>
-        <App />
+          <CartProvider>
+            <App />
+          </CartProvider>
+    
       </WishlistProvider>
     </BrowserRouter>
   </StrictMode>,

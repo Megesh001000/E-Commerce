@@ -1,8 +1,8 @@
 import { useSearchParams } from 'react-router-dom';
 import { useEffect,useState } from 'react';
 import './Shop.css'
-import '../context/WishlistContext.css'
 import { useWishlist } from '../context/WishlistContext';
+import { useCart } from '../context/CartContext';
 const API_URL = 'http://127.0.0.1:8000/api/products/';
 const categoryGroups = {
     Electronics: [
@@ -24,6 +24,7 @@ function Shop() {
     const [error,setError]=useState('');
 
     const {toggleWishlist,isWishlisted}=useWishlist();
+    const {addToCart,increaseQuantity,decreaseQuantity,getCartQuantity}=useCart()
 
 
 
@@ -59,7 +60,7 @@ function Shop() {
                         category=>category.toLowerCase()===productCategory
                     );
                 }
-                return-productCategory==selectedCategory.toLowerCase();
+                return productCategory==selectedCategory.toLowerCase();
             }):products;
         
         
@@ -140,6 +141,25 @@ function Shop() {
                                             <span>{product.category?.name}</span>
                                             <h3>{product.name}</h3>
                                             <p>₹{Number(product.price).toLocaleString('en-IN')}</p>
+                                            <div className="shop-cart-controls">
+                                                {getCartQuantity(product.id)===0 ?(
+                                                    <button  onClick={()=>addToCart(product)}>
+                                                        Add to Cart
+                                                    </button>
+                                                ):(
+                                                    <div className="quantity-controls">
+                                                        <button onClick={()=>decreaseQuantity(product.id)}>
+                                                            -
+                                                        </button>
+
+                                                        <span>{getCartQuantity(product.id)}</span>
+
+                                                        <button onClick={()=>increaseQuantity(product.id)}>
+                                                            +
+                                                        </button>
+                                                    </div>
+                                                )}
+                                            </div>
                                         </div>
                                     </article>
                                 );

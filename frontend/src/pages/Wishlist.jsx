@@ -32,10 +32,18 @@ function Wishlist(){
                             const imageUrl=primaryImage?.image ? `${MEDIA_URL}${primaryImage.image}`:primaryImage?.image_url || "";
                             return(
                                     <article className="wishlist-card" key={product.id}>
-                                        <Link to={`/shop/product/${product.slug}`}>
+                                        <Link  to={`/shop/product/${product.slug}`} className="wishlist-image-link"> 
                                             <div className="wishlist-image">
                                                 {imageUrl ?(
-                                                    <img src={imageUrl} alt={product.name} onError={(e)=>e.currentTarget.style.display='none'} />
+                                                    <img 
+                                                        src={imageUrl} 
+                                                        alt={product.name} 
+                                                        onError={(e)=>{
+                                                            e.currentTarget.style.display='none'
+                                                            e.currentTarget.parentElement.innerHTML= '<div class="product-image-placeholder">Image coming soon</div>';
+
+                                                        }} 
+                                                    />
                                                 ):(
                                                     <div className="product-image-placeholder">
                                                             Image coming soon
