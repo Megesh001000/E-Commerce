@@ -6,6 +6,7 @@ import MainNavbar from './components/Navbar'
 import Home  from './pages/Home'
 import Shop from './pages/Shop'
 import ProductDetail from './pages/ProductDetail'
+import Wishlist from './pages/Wishlist'
 
 
 
@@ -17,7 +18,7 @@ function App() {
       <Route path="/" element={<Home />}/>
       <Route path="/shop" element={<Shop />}/>
       <Route path='/shop/product/:slug' element={<ProductDetail/>}/>
-      
+      <Route path='/shop/wishlist' element={<Wishlist/>}/>
     </Routes>
     
     </>

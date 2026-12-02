@@ -124,7 +124,7 @@ function Shop() {
                                                     alt={product.name}
                                                     onError={(e)=>{
                                                         e.currentTarget.style.display= 'none';
-                                                        e.currentTarget.parentElement.innerHTML='<div class="product-image-placeholder">Image coming soon</div>';
+                                                        // e.currentTarget.parentElement.innerHTML='<div class="product-image-placeholder">Image coming soon</div>';
 
                                                     }}
                                                 />
