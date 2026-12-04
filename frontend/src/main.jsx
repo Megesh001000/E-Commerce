@@ -7,15 +7,18 @@ import 'bootstrap/dist/css/bootstrap.min.css'
 
 import { WishlistProvider } from './context/WishlistContext'
 import { CartProvider } from  './context/CartContext'
+import { LocationProvider } from './context/LocationContext.jsx'
 createRoot(document.getElementById('root')).render(
   <StrictMode>
     <BrowserRouter>
-       <WishlistProvider>
-          <CartProvider>
-            <App />
-          </CartProvider>
-    
-      </WishlistProvider>
+      <LocationProvider>
+        <WishlistProvider>
+            <CartProvider>
+              <App />
+            </CartProvider>
+      
+        </WishlistProvider>
+      </LocationProvider>
     </BrowserRouter>
   </StrictMode>,
 )

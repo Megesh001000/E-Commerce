@@ -1,0 +1,121 @@
+.location-overlay{
+    position: fixed;
+    inset: 0;
+     background: rgba(0, 0, 0, 0.4);
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding-top: 100px;
+    z-index: 2000;
+
+}
+
+.location-modal{
+    width: 100%;
+    max-width: 480px;
+    background: #fff;
+    border-radius: 14px;
+    padding: 25px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+
+}
+.location-modal-header{
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 22px;
+}
+.location-modal-header h2{
+    font-size: 21px;
+    color: var(--color-dark);
+    margin-bottom: 5px;
+}
+
+.location-modal-header p{
+    font-size: 13px;
+    color: #777;
+    margin: 0;
+}
+
+.location-modal-header h2 {
+    font-size: 21px;
+    color: var(--color-dark);
+    margin-bottom: 5px;
+}
+
+.location-modal-header button{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border: none;
+     border-radius: 50%;
+    background: transparent;
+    color: var(--color-dark);
+    cursor: pointer;
+}
+
+.location-modal-header button:hover {
+    background: #f2f2f2;
+}
+
+.location-search:focus-within {
+    border-color: var(--color-primary);
+}
+
+.location-search{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+     border: 1px solid #ddd;
+      border-radius: 8px;
+    padding: 12px;
+    margin-bottom: 18px;
+
+}
+.location-search input {
+    width: 100%;
+    border: none;
+    outline: none;
+    font-size: 14px;
+}
+
+.use-current-location{
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px;
+    border: 1px solid #eee;
+    border-radius: 9px;
+    background: #fff;
+    color: var(--color-primary);
+    text-align: left;
+    cursor: pointer;
+}
+
+.use-current-location span {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.use-current-location strong {
+    font-size: 14px;
+}
+
+.use-current-location small {
+    font-size: 12px;
+    color: #777;
+}
+
+@media (max-width: 576px) {
+    .location-overlay {
+        padding: 70px 12px 0;
+    }
+
+    .location-modal {
+        padding: 20px;
+    }
+}
