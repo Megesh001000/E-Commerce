@@ -7,8 +7,7 @@ import Home  from './pages/Home'
 import Shop from './pages/Shop'
 import ProductDetail from './pages/ProductDetail'
 import Wishlist from './pages/Wishlist'
-
-
+import Cart from './pages/Cart'
 
 function App() {
   return(
@@ -19,6 +18,7 @@ function App() {
       <Route path="/shop" element={<Shop />}/>
       <Route path='/shop/product/:slug' element={<ProductDetail/>}/>
       <Route path='/shop/wishlist' element={<Wishlist/>}/>
+      <Route path='/cart' element={<Cart/>}></Route>
     </Routes>
     
     </>

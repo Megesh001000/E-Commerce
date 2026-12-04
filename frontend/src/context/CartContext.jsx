@@ -57,6 +57,12 @@ export function CartProvider({children}){
     
     };
 
+    const removeFromCart=(productId)=>{
+        setCart(prev=>
+            prev.filter(item=>item.id !=productId)
+        );
+    };
+
     const getCartQuantity=(productId)=>{
         const product=cart.find(item=>item.id===productId);
         return product ?product.quantity :0;
@@ -70,6 +76,7 @@ export function CartProvider({children}){
                 addToCart,
                 increaseQuantity,
                 decreaseQuantity,
+                removeFromCart,
                 getCartQuantity
             
             }}
