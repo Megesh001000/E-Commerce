@@ -68,6 +68,10 @@ class DeliveryAddressSerializer(serializers.ModelSerializer):
     def create(self,validated_data):
         user=self.context["request"].user
         with transaction.atomic():
+            has_addresses=DeliveryAddress.objects.filter(user=user).exists()
+
+            if not has_addresses:
+                validated_data["is_default"] = True
             if validated_data.get("is_default",False):
                 DeliveryAddress.objects.filter(
                     user=user,

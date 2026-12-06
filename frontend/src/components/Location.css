@@ -180,6 +180,46 @@
     opacity: 0.5;
     cursor: not-allowed;
 }
+
+.location-search button{
+    border: none;
+    background: var(--color-primary);
+    color: white;
+    padding: 10px 18px;
+    border-radius: 7px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+.location-search button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+.location-search-results{
+    margin-top:12px ;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+.location-search-results button {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #e8e5ed;
+    border-radius: 9px;
+    background: white;
+    color: var(--color-dark);
+    text-align: left;
+    font-size: 14px;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.location-search-results button:hover {
+    background: #f5f2fa;
+}
 @media (max-width: 576px) {
     .location-overlay {
         padding: 70px 12px 0;

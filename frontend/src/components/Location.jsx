@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Search, X, Navigation, MapPin,Check} from "lucide-react";
+import { Search, X, Navigation, MapPin,Check, Key} from "lucide-react";
 
 import { useLocation } from "../context/LocationContext";
 import LocationMap from "./LocationMap";
@@ -9,7 +9,7 @@ function Location({isOpen,onClose}){
     const { setSelectedAddress } = useLocation();
 
     const [searchValue,setSearchValue]=useState("");
-    const [searchResult,setSearchResults]=useState([]);
+    const [searchResults,setSearchResults]=useState([]);
     const [loadingSearch,setLoadingSearch]=useState(false);
     const [loadingLocation,setLoadingLocation]=useState(false);
     const [locationError,setLocationError]=useState("");
@@ -99,6 +99,37 @@ function Location({isOpen,onClose}){
         onClose();
     }
 
+    const searchAddress=async(e)=>{
+        e.preventDefault();
+
+        if (!searchValue.trim()) return;
+        try{
+            setLoadingSearch(true);
+            setLocationError("");
+            setSearchResults([]);
+
+            const response=await fetch(
+                `https://nominatim.openstreetmap.org/search?format=jsonv2&q=${encodeURIComponent(searchValue)}&addressdetails=1&limit=5`
+            );
+
+            if(!response.ok){
+                throw new Error("Address search failed.");
+            }
+
+            const data=await response.json();
+
+            setSearchResults(data);
+
+            if (data.length === 0) {
+                setLocationError("No matching locations found.");
+            }
+        } catch (error) {
+                setLocationError("Unable to search for this address.");
+        } finally {
+            setLoadingSearch(false);
+        }
+    };
+
     useEffect(()=>{
         if(!coordinates) return;
         const controller=new AbortController();
@@ -152,7 +183,7 @@ function Location({isOpen,onClose}){
                         <X size={20}/>
                     </button>
                 </div>
-                <div className="location-search">
+                <form className="location-search" onSubmit={searchAddress}>
                     <Search size={19} />
 
                     <input 
@@ -162,7 +193,32 @@ function Location({isOpen,onClose}){
                         value={searchValue}
                         onChange={(e)=>setSearchValue(e.target.value)}
                     />
-                </div>
+                    <button type="submit" disabled={loadingSearch}>
+                        {loadingSearch ? "Searching..." : "Search"}
+                    </button>
+                </form>
+                {searchResults.length >0 &&(
+                    <div className="location-search-results">
+                        {searchResults.map((result)=>(
+                            <button
+                                key={result.place_id}
+                                type="button"
+                                onClick={()=>{
+                                    setCoordinates({
+                                        latitude:Number(result.lat),
+                                        longitude:Number(result.lon)
+                                    });
+                                    setSearchResults([]);
+                                    setLocationError("");
+                                }}
+
+                            >
+                                <MapPin size={17}/>
+                                <span>{result.display_name}</span>
+                            </button>
+                        ))}
+                    </div>
+                )}
                 <button className="use-current-location" onClick={detectCurrentLocation} disabled={loadingLocation}>
                     <Navigation size={19} />
 
@@ -221,5 +277,6 @@ function Location({isOpen,onClose}){
         </div>
     );
 }
+
 
 export default Location;
