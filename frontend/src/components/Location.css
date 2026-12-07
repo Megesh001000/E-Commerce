@@ -5,7 +5,8 @@
     display: flex;
     justify-content: center;
     align-items: flex-start;
-    padding-top: 100px;
+    padding: 44px 16px ;
+    overflow-y: auto;
     z-index: 2000;
 
 }
@@ -17,6 +18,9 @@
     border-radius: 14px;
     padding: 25px;
     box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+    max-height: calc(100vh -80px);
+    overflow-y: auto;
+     box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
 
 }
 .location-modal-header{
@@ -140,7 +144,7 @@
     line-height: 1.6;
 }
 
-.location address strong{
+.location-address strong{
     display: block;
     font-size: 14px;
     margin-bottom: 4px;
@@ -200,13 +204,15 @@
     display: flex;
     flex-direction: column;
     gap: 8px;
+    max-height: 260px;
+    overflow-y: auto;
 }
 .location-search-results button {
     display: flex;
-    align-items: center;
-    gap: 10px;
+    align-items: flex-start;
+    gap: 12px;
     width: 100%;
-    padding: 12px;
+    padding: 13px;
     border: 1px solid #e8e5ed;
     border-radius: 9px;
     background: white;
@@ -214,18 +220,82 @@
     text-align: left;
     font-size: 14px;
     cursor: pointer;
-    transition: background 0.2s ease;
+    transition: all 0.2s ease;
+}
+.location-search-results button svg{
+    flex-shrink: 0;
+    margin-top:2px ;
+    color: var(--color-primary);
+}
+.location-search-results button:hover {
+    background: #f8f6f2;
+    transform: translate(-1px);
+    color: var(--color-primary);
 }
 
-.location-search-results button:hover {
+.location-search-results button:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+}
+
+.location-result-text{
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+}
+.location-result-text strong {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--color-dark);
+}
+
+.location-result-text small {
+    font-size: 12px;
+    color: #777;
+    line-height: 1.5;
+}
+.loading-search-status{
+    margin: 12px 0;
+    padding: 12px;
     background: #f5f2fa;
+    color: var(--color-primary);
+    font-size: 13px;
+    text-align: center;
+    border-radius: 8px;
+}
+.location-search-error {
+    margin: 12px 0;
+    padding: 12px;
+    background: #fff4f2;
+    border: 1px solid #f5d5d0;
+    border-radius: 8px;
+    color: #c0392b;
+    font-size: 13px;
+    line-height: 1.5;
 }
 @media (max-width: 576px) {
     .location-overlay {
-        padding: 70px 12px 0;
+        padding: 12px;
+        align-items: flex-start;
     }
 
     .location-modal {
+        max-width: 100%;
         padding: 20px;
+        max-height: calc(100vh -24px);
+        border-radius: 12px;
+    }
+    .location-selection .leaflet-container {
+        height: 240px;
+    }
+
+    .location-search {
+        gap: 7px;
+        padding: 9px;
+    }
+
+    .location-search button {
+        padding: 10px 12px;
     }
 }

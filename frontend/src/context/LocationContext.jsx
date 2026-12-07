@@ -29,5 +29,9 @@ export function LocationProvider({children}){
 }
 
 export function useLocation(){
-    return useContext(LocationContext)
+    const context= useContext(LocationContext);
+    if (!context) {
+        throw new Error("useLocation must be used inside LocationProvider");
+    }
+    return context;
 }
