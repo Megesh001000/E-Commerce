@@ -666,7 +666,7 @@ function Location({isOpen,onClose}){
                             />
                         </div>
 
-                        <h3>Conntact details</h3>
+                        <h3>Contact details</h3>
 
                         <div className="address-form-group">
                             <label >Recipient Name</label>

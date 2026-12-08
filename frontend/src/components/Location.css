@@ -18,7 +18,7 @@
     border-radius: 14px;
     padding: 25px;
     box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
-    max-height: calc(100vh -80px);
+    max-height: calc(100vh - 80px);
     overflow-y: auto;
 
 }
@@ -190,10 +190,65 @@
     font-size: 12px;
 }
 
-edit 
-.location-search:focus-within {
+/* edit & delete btns */
+.saved-address-actions{
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    flex-shrink: 0;
+}
+
+.saved-address-actions button{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    border: 1px solid #e5e1eb;
+    border-radius: 8px;
+    color: #555;
+    background:#fff;
+    
+    
+    cursor: pointer;
+    transition: 0.2s ease;
+
+}
+
+.saved-address-actions button:hover {
+    background: #f0edf5;
+    color: var(--color-primary);
     border-color: var(--color-primary);
 }
+
+
+/* empty address block */
+
+.no-saved-address{
+    padding: 38px 15px;
+    text-align: center;
+     border: 1px dashed #dcd6e5;
+    border-radius: 12px;
+    background: #faf9fc;
+}
+.no-saved-address svg{
+    color:var(--color-primary) ;
+    margin-bottom: 10px;
+}
+
+.no-saved-address h3{
+    margin: 0 0 7px;
+    color: var(--color-dark);
+    font-size: 16px;
+}
+.no-saved-address p {
+    margin: 0;
+    color: #777;
+    font-size: 13px;
+}
+
+
+/* location search */
 
 .location-search{
     display: flex;
@@ -210,6 +265,24 @@ edit
     border: none;
     outline: none;
     font-size: 14px;
+}
+.location-search:focus-within {
+    border-color: var(--color-primary);
+}
+
+.location-search button{
+    border: none;
+    background: var(--color-primary);
+    color: white;
+    padding: 10px 18px;
+    border-radius: 7px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+.location-search button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
 }
 
 .use-current-location{
@@ -241,91 +314,9 @@ edit
     color: #777;
 }
 
-/* location selection */
-.location-selection{
-    margin-top:20px ;
-}
-.location-selection h3{
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    font-size: 16px;
-    font-weight: 600;
-     color: var(--color-dark);
-    margin-bottom: 12px;
-}
 
-/* map */
+/* location search */
 
-.location-selection .leaflet-container{
-    height: 280px;
-    width: 100%;
-    border-radius: 10px;
-    z-index: 1;
-}
-
-/* address */
-.location-address{
-    margin-top:14px ;
-    color: var(--color-dark);
-    line-height: 1.6;
-}
-
-.location-address strong{
-    display: block;
-    font-size: 14px;
-    margin-bottom: 4px;
-}
-
-.location-address p{
-    font-size: 13px;
-    color: #666;
-    margin: 0;
-}
-
-/* confirm btn */
-
-.confirm-location-btn{
-    width: 100%;
-    margin-top: 16px;
-    padding:14px 16px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    gap: 8px;
-    border: none;
-    border-radius: 8px;
-    background: var(--color-primary);
-    color: white;
-    font-size: 14px;
-    font-weight: 600;
-    cursor: pointer;
-    transition: opacity 0.2s ease;
-
-}
-.confirm-location-btn:hover{
-    opacity: 0.9;
-}
-.confirm-location-btn:disabled{
-    opacity: 0.5;
-    cursor: not-allowed;
-}
-
-.location-search button{
-    border: none;
-    background: var(--color-primary);
-    color: white;
-    padding: 10px 18px;
-    border-radius: 7px;
-    font-size: 14px;
-    font-weight: 600;
-    cursor: pointer;
-}
-.location-search button:disabled {
-    opacity: 0.6;
-    cursor: not-allowed;
-}
 .location-search-results{
     margin-top:12px ;
     display: flex;
@@ -382,6 +373,9 @@ edit
     color: #777;
     line-height: 1.5;
 }
+
+
+/* location search status */
 .loading-search-status{
     margin: 12px 0;
     padding: 12px;
@@ -402,16 +396,183 @@ edit
     line-height: 1.5;
 }
 
-/* ADDRESS DETAILS FORM */
-.address-detail-form{
+/* location selection */
+.location-selection{
+    margin-top:20px ;
+}
+.location-selection h3{
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 16px;
+    font-weight: 600;
+     color: var(--color-dark);
+    margin-bottom: 12px;
+}
+
+/* map */
+
+.location-selection .leaflet-container{
+    height: 280px;
+    width: 100%;
+    border-radius: 10px;
+    z-index: 1;
+}
+
+/* address */
+.location-address{
+    margin-top:14px ;
+    color: var(--color-dark);
+    line-height: 1.6;
+}
+
+.location-address strong{
+    display: block;
+    font-size: 14px;
+    margin-bottom: 4px;
+}
+
+.location-address p{
+    font-size: 13px;
+    color: #666;
+    margin: 0;
+}
+
+/* confirm btn */
+
+.confirm-location-btn{
+    width: 100%;
+    margin-top: 16px;
+    padding:14px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
     
+    border: none;
+    border-radius: 8px;
+    background: var(--color-primary);
+    color: white;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: opacity 0.2s ease;
+
+}
+.confirm-location-btn:hover{
+    opacity: 0.9;
+}
+.confirm-location-btn:disabled{
+    opacity: 0.5;
+    cursor: not-allowed;
 }
 
 
+/* ADDRESS DETAILS FORM */
+.address-detail-form{
+    width: 100%;
+}
+.details-form{
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    width: 100%;
+}
+.details-form  h3{
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--color-dark);
+    margin: 8px 0 -8px;
+}
 
+.details-form >p{
+    font-size: 13px;
+    margin: -8px 0 4px;
+    line-height: 1.5;
+    color: #777;
+}
 
+/* Form fields */
 
+.address-form-group{
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    width: 100%;
+}
 
+.address-form-group label{
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--color-dark);
+}
+.address-form-group input{
+    width: 100%;
+    padding: 14px 14px;
+    border: 1px solid #dedbe3;
+    border-radius: 8px;
+    outline: none;
+    background:#fff;
+    color: var(--color-dark);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.address-form-group input::placeholder {
+    color: #aaa;
+}
+
+.address-form-group input:focus {
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px rgba(100, 75, 130, 0.10);
+}
+
+.address-type-options{
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.address-type-options button {
+    padding: 10px 20px;
+    border: 1px solid #dedbe3;
+    border-radius: 8px;
+    background: #fff;
+    color: #555;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.address-type-options button:hover {
+    border-color: var(--color-primary);
+    color: var(--color-primary);
+}
+
+.address-type-options button.active {
+    border-color: var(--color-primary);
+    background: #f3eff8;
+    color: var(--color-primary);
+}
+
+/* Form buttons */
+
+.address-back-btn {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #dedbe3;
+    border-radius: 8px;
+    background: #fff;
+    color: var(--color-dark);
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.address-back-btn:hover {
+    background: #f7f5f9;
+    border-color: var(--color-primary);
+}
 
 
 
@@ -424,9 +585,31 @@ edit
     .location-modal {
         max-width: 100%;
         padding: 20px;
-        max-height: calc(100vh -24px);
+        max-height: calc(100vh - 24px);
         border-radius: 12px;
     }
+    .saved-addresses-header{
+        align-items: flex-start;
+        flex-direction: column;
+    }
+    .saved-addresses-header > button{
+        width: 100%;
+    }
+    .saved-address-card{
+        padding: 13px;
+        gap: 8px;
+    }
+    .saved-address-info{
+        gap: 9px;
+    }
+    .saved-address-actions{
+        gap: 9px;
+    }
+     .saved-address-actions button {
+        width: 31px;
+        height: 31px;
+    }
+
     .location-selection .leaflet-container {
         height: 240px;
     }
@@ -438,5 +621,17 @@ edit
 
     .location-search button {
         padding: 10px 12px;
+    }
+    .details-form {
+        gap: 13px;
+    }
+
+    .address-form-group input {
+        padding: 11px 12px;
+    }
+
+    .address-type-options button {
+        flex: 1;
+        padding: 11px 12px;
     }
 }
