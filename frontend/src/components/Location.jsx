@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Search, X, Navigation, MapPin,Check} from "lucide-react";
+import { Search, X, Navigation, MapPin,Check,Plus,Pencil,Trash2} from "lucide-react";
 
 import { useLocation } from "../context/LocationContext";
 import LocationMap from "./LocationMap";
@@ -34,7 +34,7 @@ function getLocationDetails(result){
     } 
 }
 function Location({isOpen,onClose}){
-    const { setSelectedAddress } = useLocation();
+    const { addresses,selectedAddress,selectAddress,updateAddress,deleteAddress,addAddress } = useLocation();
 
     const [searchValue,setSearchValue]=useState("");
     const [searchResults,setSearchResults]=useState([]);
@@ -47,7 +47,8 @@ function Location({isOpen,onClose}){
     const [address,setAddress]=useState(null);
     const [loadingAddress,setLoadingAddress]=useState(false);
     
-    const [step,setStep]=useState("location");
+    const [editingAddressId,setEditingAddressId]=useState(null);
+    const [step,setStep]=useState("saved");
     const [addressForm,setAddressForm]=useState({
         label:"Home",
         recipient_name:"",
@@ -165,12 +166,18 @@ function Location({isOpen,onClose}){
             addressForm.landmark ? `Near ${addressForm.landmark}` : "",
         ].filter(Boolean).join(", ");
 
-        setSelectedAddress({
+        const addressData={
             label: addressForm.label.toLowerCase(),
             recipient_name: addressForm.recipient_name,
             phone: addressForm.phone,
             address_line1: addressLine1,
             address_line2: addressLine2,
+            house_number:addressForm.house_number,
+            building_name: addressForm.building_name,
+            floor: addressForm.floor,
+            street: addressForm.street,
+            landmark: addressForm.landmark,
+
             locality: addressForm.locality,
             city: addressForm.city,
             state: addressForm.state,
@@ -179,10 +186,19 @@ function Location({isOpen,onClose}){
             latitude: coordinates.latitude,
             longitude: coordinates.longitude,
             is_default: false,
-        });
+        };
 
-        setStep("location");
-        onClose();
+        if(editingAddressId){
+            updateAddress(editingAddressId,addressData);
+        }else{
+             
+            addAddress(addressData);
+    
+        }
+        setEditingAddressId(null);
+        setCoordinates(null);
+        setAddress(null);
+        setStep("saved"); 
     };
     
 
@@ -249,26 +265,27 @@ function Location({isOpen,onClose}){
                 const data=await response.json();
                 setAddress(data)
                             const parts = data.address || {};
-
-                setAddressForm(prev => ({
-                    ...prev,
-                    house_number: parts.house_number || "",
-                    street: parts.road || "",
-                    locality:
-                        parts.suburb ||
-                        parts.neighbourhood ||
-                        parts.village ||
-                        parts.town ||
-                        "",
-                    city:
-                        parts.city ||
-                        parts.town ||
-                        parts.municipality ||
-                        "",
-                    state: parts.state || "",
-                    postal_code: parts.postcode || "",
-                    country: parts.country || "India",
-                }));
+                if (!editingAddressId){
+                    setAddressForm(prev => ({
+                        ...prev,
+                        house_number: parts.house_number || "",
+                        street: parts.road || "",
+                        locality:
+                            parts.suburb ||
+                            parts.neighbourhood ||
+                            parts.village ||
+                            parts.town ||
+                            "",
+                        city:
+                            parts.city ||
+                            parts.town ||
+                            parts.municipality ||
+                            "",
+                        state: parts.state || "",
+                        postal_code: parts.postcode || "",
+                        country: parts.country || "India",
+                    }));
+                }
             }catch (error){
                 if (error.name !== "AbortError") {
                     setLocationError("Unable to find the address for this location.");
@@ -311,8 +328,133 @@ function Location({isOpen,onClose}){
                         <X size={20}/>
                     </button>
                 </div>
+                {step==="saved" &&(
+                    <div className="saved-addresses">
+                        <div className="saved-addresses-header">
+                            <h3>Your saved addresses</h3>
+                            <button
+                                type="button"
+                                onClick={()=>{
+                                    setEditingAddressId(null);
+                                    setAddressForm({
+                                        label: "Home",
+                                        recipient_name: "",
+                                        phone: "",
+                                        house_number: "",
+                                        building_name: "",
+                                        floor: "",
+                                        street: "",
+                                        locality: "",
+                                        landmark: "",
+                                        city: "",
+                                        state: "",
+                                        postal_code: "",
+                                        country: "India",
+                                    });
+                                    setCoordinates(null);
+                                    setAddress(null);
+                                    setStep("location");
+                                }}
+                            >
+                                <Plus size={10}/>
+                                Add new address
+                            </button>
+                        </div>
+
+                        {addresses.length===0 ?(
+                            <div className="no-saved-address">
+                                <MapPin size={35}/>
+                                <h3>No saved addresses yet</h3>
+                                <p>Add an address to get your orders delivered.</p>
+                            </div>
+                        ):(
+                            <div className="saved-address-list">
+                                {addresses.map((item)=>(
+                                    <div key={item.id} className={`saved-address-card ${selectedAddress?.id ===item.id ?"selected":""}`}>
+                                        <div className="saved-address-info" onClick={()=>selectAddress(item.id)}>
+                                            <div className="saved-address-icon">
+                                                <MapPin size={20}/>
+                                            </div>
+
+                                            <div>
+                                                <div className="saved-address-title">
+                                                    <strong>{item.label}</strong>
+
+                                                    {selectedAddress?.id ===item.id&&(
+                                                        <span>Selected</span>
+                                                    )}
+                                                </div>
+                                                <p>{item.recipient_name}</p>
+
+                                                <p>{item.address_line1} {item.address_line2 && `,${item.address_line2}`}</p>
+
+                                                <p>{item.locality}, {item.city}</p>
+
+                                                <small>{item.phone}</small>
+                                            </div>
+
+                                        </div>
+                                        <div className="saved-address-actions">
+                                            <button
+                                                type="button"
+                                                aria-label="Edit-address"
+                                                onClick={()=>{
+                                                    setEditingAddressId(item.id);
+                                                    setAddressForm({
+                                                        label: item.label
+                                                            ? item.label.charAt(0).toUpperCase() + item.label.slice(1)
+                                                            : "Home",
+                                                        recipient_name: item.recipient_name || "",
+                                                        phone: item.phone || "",
+                                                       house_number: item.house_number || "",
+                                                        building_name: item.building_name || "",
+                                                        floor: item.floor || "",
+                                                        street: item.street || "",
+                                                        landmark: item.landmark || "",
+                                                        locality: item.locality || "",
+                                                        city: item.city || "",
+                                                        state: item.state || "",
+                                                        postal_code: item.postal_code || "",
+                                                        country: item.country || "India",
+                                                    });
+
+                                                    setCoordinates({
+                                                        latitude:item.latitude,
+                                                        longitude:item.longitude,
+                                                    });
+
+                                                    setAddress(null);
+                                                    setStep("location");
+
+                                                }}
+                                            
+                                            >
+                                                <Pencil size={17}/>
+                                            </button>
+
+                                            <button
+                                                type="button"
+                                                aria-label="Delete address"
+                                                onClick={()=>{
+                                                    if(window.confirm("Are you sure you want to delete this address?")){
+                                                        deleteAddress(item.id);
+                                                    }
+                                                }}
+                                            >
+                                                <Trash2 size={17}/>
+                                            </button>
+                                        </div>
+
+                                    </div>
+                                ))}
+
+                            </div>
+                        )}
+                    </div>
+                )}
                 {step==="location"&&(
                     <>
+
                         <form className="location-search" onSubmit={searchAddress}>
                             <Search size={19} />
 
@@ -424,9 +566,163 @@ function Location({isOpen,onClose}){
                     </>
                 )}
                 {step ==="details" &&(
-                    <form action="" className="address details-form" onSubmit={saveAddress}>
+                    <form  className="address details-form" onSubmit={saveAddress}>
                         <h3>Enter delivery details</h3>
                         <p>Help us deliver your order to the right place.</p>
+                        <div className="address-form-group">
+                            <label >House / Flat / Door number *</label>
+                            <input 
+                                name="house_number" 
+                                value={addressForm.house_number} 
+                                onChange={handleAddressChange}
+                                placeholder="e.g. Flat 302"
+                                required
+                                
+                            />
+                        </div>
+                        <div className="address-form-group">
+                            <label >Building / Apartment name</label>
+                            <input 
+                                name="building_name" 
+                                value={addressForm.building_name}
+                                onChange={handleAddressChange}
+                                placeholder="Building Name"
+                                 
+                            />
+                        </div>
+                        <div className="address-form-group">
+                            <label >Floor</label>
+                            <input 
+                                name="floor" 
+                                value={addressForm.floor}
+                                onChange={handleAddressChange}
+                                placeholder="e.g. 3rd floor"
+                                 
+                            />
+                        </div>
+                        <div className="address-form-group">
+                            <label >Street / Road *</label>
+                            <input 
+                                name="street" 
+                                value={addressForm.street}
+                                onChange={handleAddressChange}
+                                placeholder="Street Name"
+                                required
+                                 
+                            />
+                        </div>
+                        <div className="address-form-group">
+                            <label>Area / Locality *</label>
+                            <input
+                                name="locality"
+                                value={addressForm.locality}
+                                onChange={handleAddressChange}
+                                placeholder="Area or locality"
+                                required
+                            />
+                        </div>
+
+                        <div className="address-form-group">
+                            <label>Nearby landmark</label>
+                            <input
+                                name="landmark"
+                                value={addressForm.landmark}
+                                onChange={handleAddressChange}
+                                placeholder="e.g. Near railway station"
+                            />
+                        </div>
+
+                        <div className="address-form-group">
+                            <label>City *</label>
+                            <input
+                                name="city"
+                                value={addressForm.city}
+                                onChange={handleAddressChange}
+                                required
+                            />
+                        </div>
+
+                        <div className="address-form-group">
+                            <label>State *</label>
+                            <input
+                                name="state"
+                                value={addressForm.state}
+                                onChange={handleAddressChange}
+                                required
+                            />
+                        </div>
+
+                        <div className="address-form-group">
+                            <label>PIN code *</label>
+                            <input
+                                type="text"
+                                name="postal_code"
+                                value={addressForm.postal_code}
+                                onChange={handleAddressChange}
+                                placeholder="6-digit PIN code"
+                                maxLength={6}
+                                pattern="[0-9]{6}"
+                                required
+                            />
+                        </div>
+
+                        <h3>Conntact details</h3>
+
+                        <div className="address-form-group">
+                            <label >Recipient Name</label>
+                            <input  
+                            
+                                name="recipient_name"
+                                value={addressForm.recipient_name}
+                                onChange={handleAddressChange}
+                                placeholder="Full name "
+                                required
+                            />
+                        </div>
+
+                        <div className="address-form-group">
+                            <label> Mobile Number *</label>
+                            <input 
+                                type="tel"
+                                name="phone"
+                                value={addressForm.phone}
+                                onChange={handleAddressChange}
+                                placeholder="10-digit mobile number"
+                                pattern="[0-9]{10}"
+                                required
+                                maxLength={10} />
+                        </div>
+
+                        <h3>Save address as</h3>
+
+                        <div className="address-type-options">
+                            {["Home","Work","Other"].map(type=>(
+                                <button
+                                    key={type}
+                                    type="button"
+                                    className={addressForm.label===type ?"active":""}
+                                    onClick={()=>{
+                                        setAddressForm(prev=>({...prev,label:type}))
+                                    }}
+                                
+                                >
+                                    {type}
+                                </button>
+                            ))}
+                        </div>
+                        <button
+                            type="button"
+                            className="address-back-btn"
+                            onClick={()=>setStep("location")}
+                        >
+                            Back to map
+                        </button>
+                        <button type="submit" className="confirm-location-btn">
+                            Save delivery address
+                        </button>
+
+
+
                     </form>
                 )}
             </div>
