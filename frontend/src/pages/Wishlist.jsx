@@ -1,11 +1,14 @@
 import { Link } from "react-router-dom";
 import {useWishlist} from "../context/WishlistContext"
-
+import {Trash2} from "lucide-react";
+import { useCart } from "../context/CartContext";
 import "./Wishlist.css"
 const MEDIA_URL = "http://127.0.0.1:8000";
 
 function Wishlist(){
     const {wishlist,toggleWishlist}=useWishlist();
+
+    const {addToCart,increaseQuantity,decreaseQuantity,getCartQuantity}=useCart();
 
    
 
@@ -59,11 +62,25 @@ function Wishlist(){
                                             <p>₹{Number(product.price).toLocaleString('en-IN')}</p>
 
                                             <div className="wishlist-actions">
-                                                <Link to={`/shop/product/${product.slug}`} className="wishlist-view-btn" >
+                                                <div className="wislist-cart-actions">
+                                                    {getCartQuantity(product.id)===0?(
+                                                        <button className="wishlist-add-btn" onClick={()=>addToCart(product)}>
+                                                            Add to Cart
+                                                        </button>
+                                                    ):(
+                                                        <div className="wishlist-quantity-controls">
+                                                            <button onClick={()=>decreaseQuantity(product.id)}>-</button>
+                                                            <span>{getCartQuantity(product.id)}</span>
+                                                            <button onClick={()=>increaseQuantity(product.id)}>+</button>
+                                                        </div>
+                                                    )}
+                                                </div>
+
+                                                {/* <Link to={`/shop/product/${product.slug}`} className="wishlist-view-btn" >
                                                     View Product 
-                                                </Link>
-                                                <button onClick={()=>toggleWishlist(product)}>
-                                                    Remove from wishlist
+                                                </Link> */}
+                                                <button className="wishlist-remove-icon" onClick={()=>toggleWishlist(product)}  aria-label="Remove from wishlist"  title="Remove from wishlist">
+                                                   <Trash2 size={15}/>
                                                 </button>
                                             </div>
                                         </div>

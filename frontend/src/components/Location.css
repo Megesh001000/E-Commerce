@@ -483,13 +483,23 @@
     font-weight: 700;
     color: var(--color-dark);
     margin: 8px 0 -8px;
+    
+}
+.details-form h3:not(:first-child){
+    padding: 20px;
+    border-top: 1px solid #eeeaf2;
+    margin-top: 10px;
+}
+.details-form h3:nth-of-type(2) {
+    transform: translateX(-15px);
 }
 
 .details-form >p{
     font-size: 13px;
     margin: -8px 0 4px;
-    line-height: 1.5;
+    line-height: 1.6;
     color: #777;
+
 }
 
 /* Form fields */
@@ -497,18 +507,20 @@
 .address-form-group{
     display: flex;
     flex-direction: column;
-    gap: 7px;
+    gap: 8px;
     width: 100%;
 }
 
 .address-form-group label{
-    font-size: 13px;
+    font-size: 14px;
     font-weight: 600;
     color: var(--color-dark);
+    margin-bottom: 3px;
 }
 .address-form-group input{
     width: 100%;
-    padding: 14px 14px;
+    font-size: 16px;
+    padding: 13px 15px;
     border: 1px solid #dedbe3;
     border-radius: 8px;
     outline: none;

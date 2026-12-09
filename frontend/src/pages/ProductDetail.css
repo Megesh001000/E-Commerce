@@ -31,6 +31,7 @@
     height: 450px;
     object-fit: contain;
     padding: 25px;
+    transform: scale(1.12);
 
 
 }
@@ -545,8 +546,10 @@ justify-content: center;
     }
 
     .review-header {
-    gap: 12px;
-     .rating-bar-row {
+        gap: 12px;
+        align-items: flex-start;
+    }
+    .rating-bar-row {
         grid-template-columns: 40px minmax(0, 1fr) 30px;
         gap: 8px;
         font-size: 13px;
@@ -560,12 +563,13 @@ justify-content: center;
         margin-left: 0;
         margin-right: 0;
     }
-}
-
-.review-actions {
+    .review-actions {
     gap: 14px;
 }
 }
+
+
+
 @media (max-width: 480px) {
     .product-detail-page {
         padding: 25px 0;

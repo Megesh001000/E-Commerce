@@ -11,6 +11,7 @@
     font-weight: 800;
     color: var(--color-dark);
     letter-spacing: -1.5px;
+
 }
 
 .nova-brand span{
@@ -35,6 +36,9 @@ color: var(--color-primary);
     display: flex;
     align-items: center;
     gap: 18px;
+    
+    
+   
 }
 
 .nova-actions button{
@@ -43,6 +47,7 @@ color: var(--color-primary);
     color: var(--color-dark);
     padding: 8px;
     cursor: pointer;
+   
 }
 .nova-actions button svg,
 .nova-actions .navbar-cart svg {
@@ -180,17 +185,108 @@ color: var(--color-primary);
     font-size: 13px;
     margin-top: 12px;
 }
-@media (min-width: 992px) {
-    .nova-navbar .navbar-collapse {
-        display: flex !important;
-        flex-basis: auto;
+@media (max-width: 991px) {
+    .nova-navbar{
+        padding: 14px 0;
+    }
+     .nova-navbar .container {
+        flex-wrap: wrap;
+        justify-content: flex-start;
+    }
+    .nova-brand{
+        margin-right: 8px;
+    }
+    .navbar-location {
+        margin-left: 0;
+        margin-right: auto;
     }
 
-    .nova-navbar .nova-links {
-        flex-direction: row;
-    }
-
-    .nova-navbar .nova-actions {
+    .custom-toggler {
         margin-left: auto;
+    }
+
+    .nova-navbar .navbar-collapse{
+        width: 100%;
+        padding-top: 18px;
+        flex-basis: 100%;
+    }
+    .nova-links{
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+        width: 100%;
+        margin: 0;
+    }
+    .nova-links .nav-link{
+        padding: 10px 0;
+        font-size:15px;
+    }
+    .nova-actions {
+        transform: none;
+        margin: 15px 0 0;
+        padding-top: 15px;
+        border-top: 1px solid #E8DDCA;
+        width: 100%;
+        justify-content: flex-start;
+        gap: 20px;
+    }
+    .navbar-location{
+        padding-left: 0;
+    }
+    .custom-toggler{
+        outline: none;
+        box-shadow: none !important;
+    }
+}
+@media (min-width: 992px) {
+
+    .nova-navbar .container {
+        display: flex;
+        align-items: center;
+        justify-content: flex-start;
+    }
+  
+    .nova-brand,
+    .navbar-location,
+    .nova-navigation {
+        align-self: center;
+    }
+
+    .nova-navigation {
+        display: flex !important;
+        align-items: center;
+        flex: 1;
+    }
+
+    .nova-links {
+        align-items: center;
+        margin: 0 auto !important;
+    }
+
+    .nova-actions {
+        align-items: center;
+        margin-left: auto;
+        transform: none;
+    }
+}
+@media (max-width: 576px) {
+
+    .nova-brand {
+        font-size: 26px;
+    }
+
+    .nova-navbar {
+        padding: 12px 0;
+    }
+
+    .nova-actions {
+        gap: 15px;
+    }
+
+    .location-text strong {
+        max-width: 150px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
     }
 }

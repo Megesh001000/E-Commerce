@@ -227,22 +227,49 @@
         padding: 55px 15px 45px;
     }
     
-}
-@media (max-width: 576px) {
+}@media (max-width: 576px) {
 
-    .shop-header {
-        padding: 45px 15px;
+    .shop-product-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px 12px;
     }
 
-    .shop-products-section {
-        padding: 40px 0;
+    .shop-product-info {
+        padding: 12px;
     }
 
-    .shop-toolbar h2 {
-        font-size: 21px;
+    .shop-product-info span {
+        font-size: 11px;
     }
 
-    .product-card {
-        padding: 20px;
+    .shop-product-info h3 {
+        font-size: 15px;
+        line-height: 1.4;
+        margin-bottom: 8px;
+    }
+
+    .shop-product-info p {
+        font-size: 15px;
+    }
+
+    .shop-cart-controls > button {
+        height: 38px;
+        padding: 0 6px;
+        font-size: 13px;
+        white-space: nowrap;
+    }
+
+    .quantity-controls {
+        gap: 6px;
+    }
+
+    .quantity-controls button {
+        width: 32px;
+        height: 36px;
+        flex-shrink: 0;
+    }
+
+    .quantity-controls span {
+        font-size: 14px;
     }
 }
