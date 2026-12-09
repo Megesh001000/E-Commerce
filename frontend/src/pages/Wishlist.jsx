@@ -64,14 +64,14 @@ function Wishlist(){
                                             <div className="wishlist-actions">
                                                 <div className="wislist-cart-actions">
                                                     {getCartQuantity(product.id)===0?(
-                                                        <button className="wishlist-add-btn" onClick={()=>addToCart(product)}>
-                                                            Add to Cart
+                                                        <button className="wishlist-add-btn" onClick={()=>addToCart(product)} disabled={product.stock<=0}>
+                                                            {product.stock<=0 ?"Out of Stock":"Add to Cart"}
                                                         </button>
                                                     ):(
                                                         <div className="wishlist-quantity-controls">
-                                                            <button onClick={()=>decreaseQuantity(product.id)}>-</button>
+                                                            <button onClick={()=>decreaseQuantity(product.id)} disabled={getCartQuantity(product.id)<=1}>-</button>
                                                             <span>{getCartQuantity(product.id)}</span>
-                                                            <button onClick={()=>increaseQuantity(product.id)}>+</button>
+                                                            <button onClick={()=>increaseQuantity(product.id)} disabled={getCartQuantity(product.id)>=product.stock}>+</button>
                                                         </div>
                                                     )}
                                                 </div>

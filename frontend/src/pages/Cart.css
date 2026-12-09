@@ -308,6 +308,8 @@
     }
 
     .cart-item{
+        display: grid;
+        grid-template-columns: 85px minmax(0, 1fr);
         gap: 12px;
         padding: 13px;
         flex-wrap: nowrap;
@@ -317,6 +319,12 @@
 
         width: 85px;
         height: 85px;
+        grid-row: 1;
+        grid-column: 1;
+    }
+    .cart-item-details{
+        grid-row: 1;
+        grid-column: 2;
     }
     .cart-item-details h3 {
         font-size: 14px;
@@ -327,9 +335,9 @@
     }
 
     .cart-item-subtotal {
-        width: auto;
-        text-align: right;
-        font-size: 14px;
+        grid-column: 2;
+        justify-content: flex-start;
+        gap: 12px;
     }
 
     .cart-summary {

@@ -23,7 +23,7 @@ function Cart(){
                     <p>{cart.length} different products in your cart</p>
                 </div>
 
-                {cart.lengrh ===0 ? (
+                {cart.length ===0 ? (
 
                     <div className="cart-empty">
                         <h2>Your cart is empty</h2>
