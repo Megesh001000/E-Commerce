@@ -18,6 +18,7 @@ urlpatterns = [
         include("orders.staff_api.urls"),
     ),
     path("api/staff/inventory/",include("products.staff_api.urls")),
+    path("api/categories/",include("categories.urls")),
 
 ]
   

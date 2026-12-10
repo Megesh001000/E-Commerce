@@ -1,3 +1,11 @@
-from django.shortcuts import render
+from rest_framework import generics
+from .serializers import CategorySerializer
+from .models import Category
 
-# Create your views here.
+class CategoryListView(generics.ListAPIView):
+    serializer_class=CategorySerializer
+
+    def get_queryset(self):
+        return Category.objects.filter(parent__isnull=True).prefetch_related("children")
+    
+        

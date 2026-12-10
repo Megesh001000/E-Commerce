@@ -8,6 +8,7 @@ import Shop from './pages/Shop'
 import ProductDetail from './pages/ProductDetail'
 import Wishlist from './pages/Wishlist'
 import Cart from './pages/Cart'
+import CategoryMenu from "./components/CategoryMenu"
 
 function App() {
   return(
@@ -19,6 +20,7 @@ function App() {
       <Route path='/shop/product/:slug' element={<ProductDetail/>}/>
       <Route path='/shop/wishlist' element={<Wishlist/>}/>
       <Route path='/cart' element={<Cart/>}></Route>
+      <Route path="/categories" element={<CategoryMenu/>}/>
     </Routes>
     
     </>
