@@ -185,6 +185,14 @@ color: var(--color-primary);
     font-size: 13px;
     margin-top: 12px;
 }
+
+/* .category-menu-nav-item {
+    display: flex;
+    align-items: center;
+    position: relative;
+} */
+
+
 @media (max-width: 991px) {
     .nova-navbar{
         padding: 14px 0;

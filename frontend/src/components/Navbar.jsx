@@ -11,6 +11,7 @@ import { useCart } from "../context/CartContext";
 import { useLocation } from "../context/LocationContext";
 
 import Location from './Location';
+import CategoryMenu from "./CategoryMenu";
 function MainNavbar(){
     const [expanded,setExpanded]=useState(false);
     const {cart}=useCart();
@@ -48,6 +49,7 @@ function MainNavbar(){
                             <Nav className="mx-auto nova-links">
                                 <Nav.Link href="/" onClick={()=>setExpanded(false)}>Home </Nav.Link>
                                 <Nav.Link href="/shop"  onClick={()=>setExpanded(false)}>Shop</Nav.Link>
+                                {/* <Nav.Item className="category-menu-nav-item"><CategoryMenu/></Nav.Item> */}
                                 <Nav.Link href="/categories" onClick={()=>setExpanded(false)}>Categories</Nav.Link>
                                 <Nav.Link href="/about"  onClick={()=>setExpanded(false)}>About</Nav.Link>
                             </Nav>

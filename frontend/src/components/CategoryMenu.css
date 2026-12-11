@@ -16,8 +16,8 @@
 }
 
 .category-menu-panel{
-    position: relative;
-    top: calc(100%+ 2px);
+    position: absolute;
+    top: calc(100% + 20px);
     left: 50%;
     transform: translateX(-50%);
     width: min(850px, 90vh);

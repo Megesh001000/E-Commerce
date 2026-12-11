@@ -1,7 +1,7 @@
 import "./CategoryMenu.css"
-import { useState,useEffect, use } from "react"
+import { useState,useEffect } from "react"
 
-import { ChevronDown,ChevronUp, ChevronRight } from "lucide-react"
+import { ChevronDown, ChevronRight } from "lucide-react"
 import { useNavigate } from "react-router-dom"
 
 const API_URL = "http://127.0.0.1:8000/api/categories/";
@@ -36,7 +36,7 @@ function CategoryMenu(){
     const toggleCategory=(id)=>{
         setExpandedCategories(prev=>({
             ...prev,
-            [id]:!prev.id
+            [id]:!prev[id]
         }));
     };
 
