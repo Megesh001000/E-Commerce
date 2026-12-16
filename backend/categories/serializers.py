@@ -12,6 +12,7 @@ class CategorySerializer(serializers.ModelSerializer):
             "slug",
             "parent",
             "children",
+            "image",
         ]
 
     def get_children(self,obj):

@@ -12,6 +12,7 @@ import { useLocation } from "../context/LocationContext";
 
 import Location from './Location';
 import CategoryMenu from "./CategoryMenu";
+import Categories from "../pages/Categories";
 function MainNavbar(){
     const [expanded,setExpanded]=useState(false);
     const {cart}=useCart();

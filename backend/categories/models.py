@@ -7,6 +7,11 @@ class Category(models.Model):
 
     name=models.CharField(max_length=100,unique=True)
     slug=models.SlugField(unique=True,blank=True)
+    image = models.ImageField(
+        upload_to="categories/",
+        blank=True,
+        null=True
+    )
 
 
     created_at=models.DateTimeField(auto_now_add=True)
