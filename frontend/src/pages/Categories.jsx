@@ -1,6 +1,8 @@
 import { useState,useEffect } from "react";
-import { ChevronRight,ChevronDown,LoaderCircle } from "lucide-react";
+import { ChevronRight,ChevronDown,ChevronLeft,LoaderCircle } from "lucide-react";
 import {useNavigate} from "react-router-dom"
+
+import "./Categories.css"
 
 const API_URL = "http://127.0.0.1:8000/api/categories/";
 const BACKEND_URL="http://127.0.0.1:8000";
@@ -91,14 +93,15 @@ function Categories(){
 
             return (
                 <div className="category-sidebar-item" key={category.id}>
-                    <div className={`category-sidebar-row ${isSelected ?"category":""}`}>
+                    <div className={`category-sidebar-row ${isSelected ? "category" : ""}`}> 
                         <button 
                             className="category-sidebar-name"
                             style={{paddingLeft:`${12+level*16}px`}}
                             onClick={()=>handleCategoryClick(category)}
-                            >
-                                {category.name}
+                        >
+                            {category.name}
                         </button>
+                    
                         {hasChildren&&(
                             <button
                                 className="category-sidebar-toggle"
@@ -109,7 +112,7 @@ function Categories(){
                                 {isExpanded?<ChevronDown size={16}/>:<ChevronRight size={16}/>}
 
                             </button>
-                           
+                            
                         )}
                     </div>
                     {hasChildren && isExpanded && (
@@ -166,18 +169,10 @@ function Categories(){
                                     {selectedCategory &&(
                                         <button 
                                             className="category-back-btn"
-                                            onClick={()=>{
-                                                const parent=findCategoryByid(categories,selectedCategory.parent)
-                                                setSelectedCategory(parent);
-                                            }}
+                                            onClick={()=>{setSelectedCategory(parentCategory)}}
                                         >
-                                            <ChevronRight size={16}/>
-                                            Back to {
-                                                findCategoryByid(
-                                                    categories,
-                                                    selectedCategory.parent
-                                                )?.name||"All Categories"
-                                            }
+                                            <ChevronLeft size={16}/>
+                                            Back to {parentCategory?.name||"All Categories"}
 
                                         </button>
                                     )}
@@ -200,11 +195,11 @@ function Categories(){
                                             </button>
 
                                         ))}
-                                        {selectedCategory &&(
+                                        {/* {selectedCategory &&(
                                             <button className="category-back-btn" onClick={()=>selectedCategory(parentCategory)}>
                                                  Back to {parentCategory?.name || "All Categories"}
                                             </button>
-                                        )}
+                                        )} */}
                                     </div>
                                 ):( <p className="categories-empty">
                                         No subcategories available.
